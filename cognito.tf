@@ -238,6 +238,14 @@ resource "aws_cognito_identity_provider" "user_pool_idp" {
   depends_on = [
     aws_cognito_user_pool.user_pool
   ]
+
+  # Cognito fills these in from the SAML metadata
+  lifecycle {
+    ignore_changes = [
+      provider_details["ActiveEncryptionCertificate"],
+      provider_details["SSORedirectBindingURI"],
+    ]
+  }
 }
 
 resource "aws_cognito_identity_provider" "host_based_idp" {
@@ -264,6 +272,14 @@ resource "aws_cognito_identity_provider" "host_based_idp" {
   depends_on = [
     aws_cognito_user_pool.host_based
   ]
+
+  # Cognito fills these in from the SAML metadata
+  lifecycle {
+    ignore_changes = [
+      provider_details["ActiveEncryptionCertificate"],
+      provider_details["SSORedirectBindingURI"],
+    ]
+  }
 }
 
 # COGNITO USER POOL CLIENTS
